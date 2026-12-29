@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "wayfarer": {
+      "type": "streamable-http",
+      "url": "https://api.getwayfarer.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://api.getwayfarer.com/oauth/authorize",
+            "tokenUrl": "https://api.getwayfarer.com/oauth/token",
+            "registrationUrl": "https://api.getwayfarer.com/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}

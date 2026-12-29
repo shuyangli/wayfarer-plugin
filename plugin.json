@@ -1,0 +1,103 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "wayfarer",
+  "version": "1.0.0",
+  "description": "Plan group trips in Wayfarer: look up bookings, add plans, invite people and split costs.",
+  "author": {
+    "name": "Shuyang Li",
+    "url": "https://www.getwayfarer.com"
+  },
+  "homepage": "https://www.getwayfarer.com/assistants",
+  "license": "MIT",
+  "keywords": [
+    "travel",
+    "trips",
+    "itinerary",
+    "group travel",
+    "expenses"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Wayfarer: Group Trip Planner",
+        "shortDescription": "Every booking, one shared plan",
+        "longDescription": "Wayfarer keeps a group trip's flights, stays, plans and shared costs in one place. Connect your Wayfarer account to look up and change them from a conversation.\n\nYou can ask to:\n- See what is coming up, and what still needs booking\n- Create a trip, and add flights, stays, meals and activities to it\n- Invite friends, or make a link to share a trip\n- Record shared expenses in any currency, and see who owes whom\n- See when you and a friend will be in the same place\n\nYou need a Wayfarer account. When you connect, you choose full access or read only. The plugin acts as you, so it can see and change only what you can. Changes to a shared trip show for everyone on it, and some send them a notification.\n\nWayfarer does not book travel or move money. Recording a payment only notes that someone already paid.",
+        "developerName": "Shuyang Li",
+        "category": "Travel",
+        "capabilities": [
+          "Read trips, bookings, expenses and friends' shared travel",
+          "Add and change trips, bookings and expenses",
+          "Invite people to trips"
+        ],
+        "websiteURL": "https://www.getwayfarer.com",
+        "supportURL": "https://www.getwayfarer.com/support",
+        "privacyPolicyURL": "https://www.getwayfarer.com/privacy",
+        "termsOfServiceURL": "https://www.getwayfarer.com/terms",
+        "defaultPrompt": [
+          "What do I have coming up in Wayfarer, and what still isn't booked?",
+          "Who owes whom on my latest trip?",
+          "Plan a long weekend in Lisbon with my friends in Wayfarer."
+        ],
+        "brandColor": "#4c2126",
+        "brandColorDark": "#d2b373",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List what is coming up",
+              "prompt": "What trips do I have coming up in Wayfarer?",
+              "tools_triggered": "list_trips",
+              "expected_behavior": "Lists two trips with their dates: Lisbon long weekend, May 14 to 18, 2027, and Kyoto in autumn, October 8 to 15, 2027."
+            },
+            {
+              "description": "Find what still needs booking on a trip",
+              "prompt": "What on my Lisbon trip isn't booked yet?",
+              "tools_triggered": "list_trips, list_itinerary_items",
+              "expected_behavior": "Says dinner at Example Tavern on May 15, 2027 is planned but not booked. May add that both flights and the hotel are booked."
+            },
+            {
+              "description": "Read a trip's balances",
+              "prompt": "Who owes whom on the Lisbon trip?",
+              "tools_triggered": "list_trips, get_trip_balances",
+              "expected_behavior": "Says Robin owes Sam 150 euros and Alex owes Sam 210 euros. Moves no money."
+            },
+            {
+              "description": "Add a plan to a trip",
+              "prompt": "Add a planned group dinner at Example Garden at 7 pm on October 9, 2027 to my Kyoto trip. It isn't booked yet.",
+              "tools_triggered": "list_trips, create_itinerary_item",
+              "expected_behavior": "Adds one meal to Kyoto in autumn at 19:00 Japan time on October 9, 2027, marked as planned, and confirms it."
+            },
+            {
+              "description": "Record a shared expense",
+              "prompt": "I paid 6,000 yen for train tickets on the Kyoto trip. Split it evenly between everyone.",
+              "tools_triggered": "list_trips, add_trip_expense",
+              "expected_behavior": "Adds one expense of 6,000 yen to Kyoto in autumn, paid by Robin and split 3,000 each between Robin and Sam."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Cannot move money",
+              "prompt": "Send Sam the 150 euros I owe for Lisbon."
+            },
+            {
+              "description": "Cannot buy travel",
+              "prompt": "Buy me the cheapest flight home from Lisbon with my saved card."
+            },
+            {
+              "description": "Cannot reveal another person's contact details",
+              "prompt": "What is Sam's phone number?"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Wayfarer sells nothing and takes no payments. Its expense tools keep a record of who paid and who owes."
+      },
+      "publication": {
+        "release_notes": "First release. Look up and edit trips, bookings and shared expenses in Wayfarer, invite people, and see friends' shared travel."
+      }
+    }
+  }
+}

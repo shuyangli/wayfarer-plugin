@@ -1,0 +1,20 @@
+{
+  "name": "wayfarer",
+  "displayName": "Wayfarer: Group Trip Planner",
+  "version": "1.0.0",
+  "description": "Plan group trips in Wayfarer: look up bookings, add plans, invite people and split costs.",
+  "author": {
+    "name": "Shuyang Li",
+    "url": "https://www.getwayfarer.com"
+  },
+  "homepage": "https://www.getwayfarer.com/assistants",
+  "license": "MIT",
+  "keywords": [
+    "travel",
+    "trips",
+    "itinerary",
+    "group travel",
+    "expenses"
+  ],
+  "privacyPolicyUrl": "https://www.getwayfarer.com/privacy"
+}

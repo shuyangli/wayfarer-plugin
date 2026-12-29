@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "wayfarer": {
+      "type": "http",
+      "url": "https://api.getwayfarer.com/mcp"
+    }
+  }
+}
