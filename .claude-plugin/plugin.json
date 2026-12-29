@@ -1,7 +1,7 @@
 {
   "name": "wayfarer",
   "displayName": "Wayfarer: Group Trip Planner",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Plan group trips in Wayfarer: look up bookings, add plans, invite people and split costs.",
   "author": {
     "name": "Shuyang Li",
